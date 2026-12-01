@@ -131,7 +131,6 @@
   .lead-perk { margin-top: 20px; padding: 14px 16px; background: rgba(5,64,58,0.12); border-radius: 11px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
   .lead-success { display: none; text-align: center; padding: 20px 0; }
   .lead-success .check { width: 60px; height: 60px; margin: 0 auto 20px; border-radius: 50%; background: #27221A; color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 30px; }
-  .lead-success h3 { text-wrap: balance; }
   .lead-success p { font-size: 15.5px; line-height: 1.55; color: rgba(39,34,26,0.6); max-width: 36ch; margin: 0 auto; }
   .lead-form-card.submitted .lead-form-body { display: none; }
   .lead-form-card.submitted .lead-success { display: block; }
@@ -801,10 +800,9 @@
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>Paldies<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, par pieteikšanos īpašajam piedāvājumam!</h3>
-    <p>Mūsu komanda sazināsies ar jums, izmantojot <span class="lead-contact"></span>, lai iepazīstinātu ar Fitosauna tvaika saunu un pārrunātu jūsu personīgo piedāvājumu.</p>
-    <p style="margin-top:14px">Pa to laiku ritiniet uz leju, lai apskatītu cenas, uzzinātu, kā tas darbojas, un izpētītu priekšrocības.</p>
-    <p style="margin-top:14px;font-size:13px">Pirkuma pienākuma nav.</p>
+    <h3>Paldies, pieteikums saņemts!</h3>
+    <p>Mūsu komanda drīzumā sazināsies ar jums (<span class="lead-contact"></span>) un nosūtīs personīgo piedāvājumu ar atlaidi no &euro;1040.</p>
+    <p style="margin-top:14px;font-size:13px">P.S. Mēs jums piezvanīsim vai rakstīsim no mūsu uzņēmuma e-pasta.</p>
   </div>
           <div class="lead-perk">40% atlaide katrai saunai &middot; Tagad no &euro;1440</div>
         </div>
@@ -991,10 +989,9 @@
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>Paldies<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, par pieteikšanos īpašajam piedāvājumam!</h3>
-    <p>Mūsu komanda sazināsies ar jums, izmantojot <span class="lead-contact"></span>, lai iepazīstinātu ar Fitosauna tvaika saunu un pārrunātu jūsu personīgo piedāvājumu.</p>
-    <p style="margin-top:14px">Pa to laiku ritiniet uz leju, lai apskatītu cenas, uzzinātu, kā tas darbojas, un izpētītu priekšrocības.</p>
-    <p style="margin-top:14px;font-size:13px">Pirkuma pienākuma nav.</p>
+    <h3>Paldies, pieteikums saņemts!</h3>
+    <p>Mūsu komanda drīzumā sazināsies ar jums (<span class="lead-contact"></span>) un nosūtīs personīgo piedāvājumu ar atlaidi no &euro;1040.</p>
+    <p style="margin-top:14px;font-size:13px">P.S. Mēs jums piezvanīsim vai rakstīsim no mūsu uzņēmuma e-pasta.</p>
   </div></div>
       </div>
     </div>
@@ -1244,17 +1241,13 @@ function sendLead(name, email, e164, honeypot, source) {
 
 // After a lead is sent (from any form): every lead form on the page shows the thank-you message,
 // so nobody fills in the second form again. The wheel never pops up again in this browser.
-function markLeadSent(email, fullPhone, name) {
+function markLeadSent(email, fullPhone) {
   wheelSave(WHEEL_LEAD_KEY, Date.now());
   document.getElementById('spin-teaser').classList.remove('show');
   var prize = wheelPrize();
   document.querySelectorAll('.lead-form-card').forEach(function (card) {
     var contactEl = card.querySelector('.lead-contact');
     if (contactEl) contactEl.textContent = email + ' vai ' + fullPhone;
-    var first = String(name || '').trim().split(/\s+/)[0];
-    var firstEl = card.querySelector('.lead-firstname'), wrapEl = card.querySelector('.lead-firstname-wrap');
-    if (firstEl) firstEl.textContent = first;
-    if (wrapEl) wrapEl.style.display = first ? '' : 'none';
     card.classList.add('submitted');
     var okEl = card.querySelector('.lead-success');
     if (prize && okEl && !okEl.querySelector('.wheel-success-line')) {
@@ -1287,7 +1280,7 @@ function submitLead(e, form) {
   btn.disabled = true; btn.textContent = 'Sūta...';
   var honeypot = (form.querySelector('[name=fs_hp_check]') || {}).value || '';
   sendLead(name, email, e164, honeypot, form.closest('.final-cta') ? 'bottom' : 'top')
-    .then(function () { markLeadSent(email, phoneCode + ' ' + phone, name); })
+    .then(function () { markLeadSent(email, phoneCode + ' ' + phone); })
     .catch(function (err) {
       console.error('[Fitosauna LV] lead not sent', err);
       btn.disabled = false; btn.textContent = btnText;
@@ -1706,7 +1699,7 @@ function claimWheelPrize(e, form) {
   var honeypot = (form.querySelector('[name=fs_hp_check]') || {}).value || '';
   sendLead(name, w.email, e164, honeypot, 'wheel')
     .then(function () {
-      markLeadSent(w.email, phoneCode + ' ' + phone, name);
+      markLeadSent(w.email, phoneCode + ' ' + phone);
       document.getElementById('spin-done-contact').textContent = w.email + ' vai ' + phoneCode + ' ' + phone;
       wheelStep('done');
     })
