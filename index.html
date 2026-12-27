@@ -651,51 +651,96 @@
   .hero-pills span { padding: 9px 4px; font-size: 11px; white-space: nowrap; }
 }
 
-  /* SPIN THE WHEEL (Latvian, landing page only) */
-  .spin-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(20,17,12,.62); display: none; align-items: center; justify-content: center; padding: 16px; }
-  .spin-overlay.open { display: flex; }
-  .spin-modal { position: relative; width: 100%; max-width: 860px; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--surface); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px; padding: clamp(22px,4vw,44px); }
-  .spin-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(39,34,26,.18); background: var(--card); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .spin-wheel-wrap { position: relative; width: min(340px, 72vw); aspect-ratio: 1; margin: 0 auto; }
-  .spin-wheel-wrap svg.spin-wheel { width: 100%; height: 100%; display: block; transition: transform 5s cubic-bezier(.12,.68,.18,1); filter: drop-shadow(0 14px 26px rgba(39,34,26,.22)); }
-  .spin-pointer { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 30px solid #D2942D; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); z-index: 2; }
-  .spin-copy { text-align: center; padding: 0 clamp(0px,2vw,16px); }
-  .spin-copy h2 { font-size: clamp(26px,3.4vw,36px); font-weight: 600; line-height: 1.12; margin: 0 0 10px; }
-  .spin-copy .spin-sub { font-size: 16px; font-weight: 600; color: var(--accent-dark); margin: 0 0 18px; }
-  .spin-copy form { display: flex; flex-direction: column; gap: 10px; }
-  .spin-copy input[type=email] { width: 100%; padding: 14px 15px; border: 1.5px solid rgba(39,34,26,0.18); border-radius: 10px; font-family: 'Archivo', sans-serif; font-size: 15px; color: #27221A; background: #fff; outline: none; }
-  .spin-copy input[type=email]:focus { border-color: var(--accent); }
-  .spin-btn { width: 100%; background: var(--accent); color: var(--cream); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 17px; border: none; border-radius: 11px; padding: 15px 22px; cursor: pointer; }
-  .spin-btn:hover { background: var(--accent-dark); }
-  .spin-btn[disabled] { opacity: .65; cursor: default; }
-  .spin-no { background: none; border: none; color: rgba(39,34,26,.55); font-family: 'Archivo', sans-serif; font-size: 14px; cursor: pointer; padding: 6px; text-decoration: underline; }
-  .spin-legal { font-size: 11.5px; line-height: 1.45; color: rgba(39,34,26,.55); margin-top: 4px; }
-  .spin-error { font-size: 13px; color: #a83c2e; font-weight: 600; display: none; }
-  .spin-step { display: none; }
-  .spin-modal:not([data-step]) .spin-step-spin, .spin-modal[data-step=spin] .spin-step-spin,
-  .spin-modal[data-step=claim] .spin-step-claim, .spin-modal[data-step=done] .spin-step-done { display: block; }
-  .spin-won { font-size: clamp(25px,3.2vw,34px); font-weight: 700; line-height: 1.12; color: var(--accent-dark); margin: 6px 0 8px; }
-  .spin-won-text { font-size: 15px; line-height: 1.5; color: rgba(39,34,26,.75); margin: 0 0 14px; }
-  .spin-claim-lead { font-size: 14.5px; line-height: 1.45; font-weight: 600; color: var(--ink); margin: 0 0 2px; text-align: left; }
-  .spin-copy input[type=text], .spin-copy input[type=tel], .spin-copy select { width: 100%; padding: 14px 15px; border: 1.5px solid rgba(39,34,26,0.18); border-radius: 10px; font-family: 'Archivo', sans-serif; font-size: 15px; color: #27221A; background: #fff; outline: none; }
-  .spin-copy input:focus, .spin-copy select:focus { border-color: var(--accent); }
-  .spin-phone { display: flex; gap: 8px; }
-  .spin-phone select { flex: none; width: 112px; padding: 14px 8px; }
-  .spin-phone input { flex: 1; min-width: 0; }
-  .spin-step-done h2 { font-size: clamp(24px,3vw,32px); margin: 0 0 10px; }
+
+  /* CONSULTATION FORM (same pattern as the EU page): offer box, consultant, notes */
+  .days-hl { display: inline-block; padding: 0 9px; margin: 0 1px; border-radius: 999px; background: rgb(251,226,170); border: 1px solid rgb(210,148,45); color: var(--accent-dark); font-weight: 800; white-space: nowrap; line-height: 1.5; }
+  .pill-short { display: none; }
+  @media (max-width: 430px) { .mobile-only.header-right .pill-long { display: none; } .mobile-only.header-right .pill-short { display: inline; } }
+  .hero-sale { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; margin: 0 0 14px; border-radius: 999px; background: rgb(251,226,170); border: 1px solid rgb(210,148,45); color: #27221A; font-size: 13.5px; font-weight: 700; letter-spacing: .2px; }
+  .hero-sale strong { font-weight: 800; color: var(--accent-dark); }
+  .hero-badge + .hero-sale { display: flex; width: max-content; max-width: 100%; }
+  .lead-form-card .terms { font-size: 14.5px; line-height: 1.45; color: var(--ink); margin: 0 0 20px; padding: 12px 14px 12px 16px; background: rgb(251,241,223); border-left: 3px solid rgb(210,148,45); border-radius: 10px; font-weight: 500; }
+  .lead-form-card .terms .tag { display: block; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: #8a5d12; margin-bottom: 2px; }
+  .lead-form-card .terms .price { display: block; font-size: 21px; font-weight: 700; color: var(--accent); line-height: 1.3; }
+  .lead-form-card .terms .included { display: block; font-size: 14px; font-weight: 600; color: var(--accent-dark); margin: 2px 0 6px; }
+  .form-person { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+  .form-person img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--surface); box-shadow: 0 0 0 1px rgba(39,34,26,0.15); }
+  .lead-form-card .form-person h2, .lead-form-card .form-person h3 { font-size: 24px; line-height: 1.15; margin: 0 0 5px; }
+  .form-person p { font-size: 14px; line-height: 1.4; color: rgba(39,34,26,0.7); }
+  .form-person p strong { color: var(--ink); font-weight: 600; }
+  .form-note { margin-top: 14px; text-align: center; font-size: 13px; font-weight: 700; color: var(--accent-dark); line-height: 1.35; }
+  .form-note .reserve { display: block; margin-top: 5px; font-weight: 600; text-wrap: balance; }
+  .form-consent { margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(39,34,26,0.55); text-align: center; }
+  .form-consent a { color: inherit; text-decoration: underline; }
+  .lead-success h3 { text-wrap: balance; }
+  .lead-success p strong { color: var(--ink); }
+  .lead-success .see-more { display: block; margin: 20px auto 0; padding: 16px 18px; max-width: 340px; background: rgb(251,241,223); border: 1px solid rgb(210,148,45); border-radius: 12px; font-size: 15px; line-height: 1.45; color: var(--ink); text-decoration: none; text-wrap: balance; }
+  .lead-success .see-more strong { display: block; font-size: 18px; margin-bottom: 2px; color: var(--accent); }
+  .lead-success .see-more .arrow { display: block; margin-top: 4px; font-size: 24px; line-height: 1; color: var(--accent); }
+  .lead-form-card .form-lead { font-size: 14.5px; line-height: 1.45; color: rgba(39,34,26,0.7); margin: 0 0 18px; }
+  .lead-form-card .terms { margin-bottom: 16px; }
+  .reviews-google { text-align: center; margin-top: 28px; }
+  .reviews-google a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .reviews-google a:hover { background: var(--accent); color: var(--cream); }
+  .reviews-google .g-stars { color: #D2942D; letter-spacing: 1px; }
+  /* "Questions before you decide?" block next to the bottom form */
+  .doubts { display: flex; flex-direction: column; gap: 14px; }
+  .doubts .trust-card { padding: 22px 24px; }
+  .doubt-review { margin: 0; padding: 26px 28px; background: var(--surface); border-radius: 14px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .doubt-review .stars { color: var(--accent); letter-spacing: 2px; margin-bottom: 10px; }
+  .doubt-review blockquote { margin: 0 0 14px; font-size: 17px; line-height: 1.5; color: #3a3327; }
+  .doubt-review figcaption { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .doubt-review figcaption span { font-weight: 500; color: rgba(39,34,26,0.55); }
+  @media (max-width: 780px) {
+    .lead-form-card .form-person h2, .lead-form-card .form-person h3 { font-size: 21px; }
+    .form-person img { width: 60px; height: 60px; }
+    .form-person { align-items: flex-start; }
+    .doubt-review blockquote { font-size: 15.5px; }
+    .hero-sale { font-size: 12.5px; padding: 5px 11px; margin-bottom: 10px; }
+  }
+  /* CONTACT: consultant + where to see the sauna */
+  .contact-section { background: var(--surface); }
+  .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; max-width: 980px; }
+  .contact-card { background: var(--card); border: 1px solid rgba(39,34,26,0.10); border-radius: 18px; padding: 28px; }
+  .contact-person { display: flex; gap: 22px; align-items: center; }
+  .contact-photo { width: 128px; height: 128px; flex: none; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface); box-shadow: 0 0 0 1px rgba(39,34,26,0.15); }
+  .contact-eyebrow { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .contact-card h3 { font-size: 26px; line-height: 1.15; }
+  .contact-phone { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; }
+  .contact-phone:hover { background: var(--accent-dark); color: #fff; }
+  .contact-card p { margin-top: 12px; font-size: 15px; line-height: 1.55; color: rgba(39,34,26,0.7); }
+  @media (max-width: 780px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-person { flex-direction: column; text-align: center; }
+    .contact-card { padding: 24px 20px; }
+  }
+  /* PHOTO HERO (wide screens): headline on top, the sauna in use under it, form on the right */
+  .hero-shot { display: none; }
+  @media (min-width: 1200px) {
+    .hero { background: #cbb596; }
+    .hero .hero-shot { display: block; position: absolute; z-index: 0; top: -40px; left: calc(50% - 810px); width: 1728px; height: 1152px; background: url('assets/hero-in-use.jpg?v=1') center / cover no-repeat; }
+    .hero .hero-overlay { background:
+      linear-gradient(180deg, rgba(20,17,12,.80) 0, rgba(20,17,12,.66) 170px, rgba(20,17,12,.30) 280px, rgba(20,17,12,0) 350px),
+      linear-gradient(90deg, rgba(20,17,12,0) 50%, rgba(20,17,12,.22) 100%); }
+    .hero .hero-inner { align-items: start; padding-top: 96px; }
+    .hero .hero-inner > div:first-child { min-width: 0; }
+    .hero .hero-badge { margin-bottom: 12px; }
+    .hero h1 { font-size: 46px; line-height: 1.05; width: 545px; max-width: none; margin-bottom: 12px; }
+    .hero .hero-sub { font-size: 17px; line-height: 1.5; width: 560px; max-width: none; margin-bottom: 0; min-height: 77px; color: rgba(252,246,236,0.92); }
+    .hero .hero-pills { grid-template-columns: 1fr; width: 236px; max-width: none; margin: 110px 0 0 306px; gap: 8px; }
+    .hero .hero-pills span { background: rgba(39,34,26,0.62); border-color: rgba(252,246,236,0.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  }
+  @media (min-width: 1621px) {
+    .hero .hero-shot { left: 0; top: -2.47vw; width: 106.67vw; height: 71.11vw; }
+  }
+  @media (min-width: 1101px) and (max-width: 1199px) {
+    .hero-inner { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .hero { background: #EFE9DD center 20% / cover no-repeat url('assets/hero-product-photo.jpg?v=2'); }
+  }
+  /* Gift note for visitors who won a prize on the earlier spin-the-wheel (wheel itself removed) */
   .lead-success-check { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: var(--accent); color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 28px; }
-  .spin-teaser { position: fixed; left: 16px; bottom: 16px; z-index: 250; display: none; align-items: center; gap: 8px; background: var(--ink); color: var(--surface); border: none; border-radius: 999px; padding: 12px 18px; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14.5px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
-  .spin-teaser.show { display: inline-flex; }
   .wheel-prize-note { display: none; padding: 11px 14px; border-radius: 10px; background: rgba(210,148,45,.16); border: 1px solid rgba(210,148,45,.45); color: #6b4a12; font-size: 14px; font-weight: 700; line-height: 1.4; }
   .has-wheel-prize .wheel-prize-note { display: block; }
-  @media (max-width: 720px) {
-    .spin-modal { grid-template-columns: 1fr; gap: 14px; padding: 46px 18px 20px; }
-    .spin-wheel-wrap { width: min(250px, 66vw); }
-    .spin-modal[data-step=claim] .spin-wheel-wrap, .spin-modal[data-step=done] .spin-wheel-wrap { width: 120px; transition: width .4s ease; }
-    .spin-modal[data-step=claim] .spin-pointer, .spin-modal[data-step=done] .spin-pointer { border-left-width: 9px; border-right-width: 9px; border-top-width: 18px; }
-    .spin-copy h2 { font-size: 25px; }
-    .spin-copy .spin-sub { margin-bottom: 12px; }
-  }
 </style>
 </head>
 <body>
@@ -716,37 +761,36 @@
         <a href="#sauna-options">Saunu modeļi</a>
         <a href="#faq">BUJ</a>
       </nav>
-      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)">Iegūt 40% atlaidi</a>
+      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)">Saņemt konsultāciju</a>
     </div>
     <div class="mobile-only header-right" style="justify-self:end">
-      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)">Iegūt 40% atlaidi</a>
+      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)"><span class="pill-long">Saņemt konsultāciju</span><span class="pill-short">Konsultācija</span></a>
       <button class="menu-btn" onclick="toggleMenu()" aria-label="Izvēlne"><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobile-menu">
       <a href="#reviews" onclick="closeMenu()">Atsauksmes</a>
       <a href="#sauna-options" onclick="closeMenu()">Saunu modeļi</a>
       <a href="#faq" onclick="closeMenu()">Biežāk uzdotie jautājumi</a>
-      <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Iegūt 40% atlaidi</a>
+      <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Saņemt konsultāciju</a>
     </div>
   </header>
 
   <!-- HERO -->
   <section class="hero">
-    <video autoplay muted loop playsinline preload="auto" class="desktop-only">
-      <source src="assets/hero-video.mp4" type="video/mp4">
-    </video>
+    <div class="hero-shot" role="img" aria-label="Vīrietis atpūšas Fitosauna tvaika saunā ar galvu ārpusē, guļamistabā"></div>
     <div class="hero-overlay"></div>
     <div class="hero-inner">
       <div>
         <div class="hero-badge"><svg class="lv-flag" viewBox="0 0 20 10" aria-hidden="true"><rect width="20" height="10" fill="#9E3039"/><rect y="4" width="20" height="2" fill="#fff"/></svg><span class="desktop-copy">Ražots Latvijā &middot; Kopš 2020. gada</span><span class="mobile-copy">Ražots Latvijā</span></div>
-        <h1><span class="desktop-copy">Jūsu privātā sauna mājās - labsajūtai visa mūža garumā</span><span class="mobile-copy">Jūsu privātā sauna mājās</span></h1>
-        <p class="hero-sub"><span class="desktop-copy">Kompakta tvaika sauna, kurai pietiek ar 1 m&sup2; - SPA līmeņa atpūta mājās bez būvdarbiem, bez ūdens pieslēguma un bez piecciparu cenas.</span><span class="mobile-copy">SPA līmeņa tvaiks mājās tikai 1 m&sup2; platībā - bez santehnikas un būvdarbiem. Tagad no &euro;1560.</span></p>
+        <div class="hero-sale">Vienīgā akcija gadā &middot; <strong>-40%</strong></div>
+        <h1>Jūsu privātā sauna mājās</h1>
+        <p class="hero-sub"><span class="desktop-copy">Tvaika sauna, kurā galva paliek ārpusē, lai varat brīvi elpot. Aizņem tikai 1&nbsp;m&sup2;, nevajag ne ūdensvadu, ne projektu.</span><span class="mobile-copy">Tvaika sauna, kurā galva paliek ārpusē, lai varat brīvi elpot. Aizņem tikai 1&nbsp;m&sup2;, nevajag ne ūdensvadu, ne projektu. Tagad no &euro;1560.</span></p>
         <div class="hero-pills">
           <span class="desktop-copy">30 dienu naudas atgriešana</span>
           <span class="mobile-copy">30 dienu atgriešana</span>
           <span>5 gadu garantija</span>
           <span>Maksā pa daļām</span>
-          <span>Roku darbs</span>
+          <span>Uzsilst 15 minūtēs</span>
           <span class="wide desktop-copy">1000+ klientu vairāk nekā 30 valstīs</span>
           <span class="wide mobile-copy">1000+ klientu, 30+ valstis</span>
         </div>
@@ -754,15 +798,17 @@
       <div>
         <div class="lead-form-card" id="lead-form">
   <div class="lead-form-body">
-    <h2>Saņemiet piedāvājumu</h2>
-<p class="sub">Nepalaid garām mūsu <strong>vienīgo gada akciju</strong> un iegūsti <strong>40% atlaidi</strong>!</p>    <form class="lead-form" onsubmit="submitLead(event, this)">
+    <p class="terms"><span class="tag">Vienīgā akcija gadā</span><span class="price">40% atlaide &middot; tagad no &euro;1560</span><span class="included">Parastā cena no &euro;2600</span></p>
+    <h2>Uzziniet, vai Fitosauna der jums</h2>
+    <p class="form-lead">Pastāstīsim, kā sauna darbojas, un palīdzēsim izvēlēties modeli. 40% atlaide paliek rezervēta jums <span class="days-hl">10 dienas</span>.</p>
+    <form class="lead-form" onsubmit="submitLead(event, this)">
       <input type="text" name="fs_hp_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div>
         <label for="name-1">Vārds</label>
-        <input type="text" id="name-1" name="name" placeholder="Jūsu vārds">
+        <input type="text" id="name-1" name="name" placeholder="Jūsu vārds" autocomplete="given-name">
       </div>
       <div>
-        <label for="phone-1">Tālruņa numurs</label>
+        <label for="phone-1">Mobilā tālruņa numurs</label>
         <div class="phone-group">
           <div class="code-dd" id="dd-1">
             <button type="button" class="dd-toggle" onclick="toggleCodeDropdown('dd-1')" aria-label="Valsts kods">
@@ -779,28 +825,27 @@
             </div>
             <input type="hidden" id="code-1" name="phone-code" value="+371">
           </div>
-          <input type="tel" id="phone-1" name="phone" placeholder="Jūsu tālruņa numurs" required>
+          <input type="tel" id="phone-1" name="phone" placeholder="Jūsu tālruņa numurs" inputmode="tel" autocomplete="tel-national" required>
         </div>
       </div>
       <div>
         <label for="email-1">E-pasts</label>
-        <input type="email" id="email-1" name="email" placeholder="jūsu@epasts.lv">
+        <input type="email" id="email-1" name="email" placeholder="jūsu@epasts.lv" autocomplete="email">
       </div>
       <div class="error"></div>
-      <button type="submit" class="submit-btn">Iegūt 40% atlaidi</button>
-                  <div class="hero-mobile-note">
-        <strong>Šajā piedāvājumā atlikušas tikai <span class="stock-count">7</span> saunas</strong>
-         <span>Aizņem mazāk nekā minūti. Piesakoties es piekrītu, ka SIA Fitosauna var sazināties ar mani. Varu atteikties jebkurā laikā.</span>
-      </div>
+      <button type="submit" class="submit-btn">Saņemt konsultāciju</button>
+      <div class="form-note">Bez maksājuma. Bez saistībām.<span class="reserve">Šajā akcijā atlikušas tikai <span class="stock-count">7</span> saunas.</span></div>
+      <div class="form-consent">Nosūtot pieteikumu, jūs piekrītat, ka SIA Fitosauna var sazināties ar jums par šo pieteikumu pa tālruni, WhatsApp vai e-pastu. Varat atteikties jebkurā laikā. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privātuma politika</a></div>
     </form>
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>Paldies, pieteikums saņemts!</h3>
-    <p>Mūsu komanda drīzumā sazināsies ar jums (<span class="lead-contact"></span>) un nosūtīs personīgo piedāvājumu ar atlaidi no &euro;1040.</p>
-    <p style="margin-top:14px;font-size:13px">P.S. Mēs jums piezvanīsim vai rakstīsim no mūsu uzņēmuma e-pasta.</p>
+    <h3>Paldies<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>!</h3>
+    <p style="margin-top:14px"><strong>Jūsu 40% atlaide ir rezervēta līdz <span class="offer-until"></span>.</strong></p>
+    <p style="margin-top:10px">Viktorija jums piezvanīs uz <span class="lead-phone"></span>.</p>
+    <a class="see-more" href="#how-it-works"><strong>Ritiniet uz leju</strong>Apskatiet, kā sauna darbojas, modeļus un cenas, kamēr gaidāt zvanu<span class="arrow" aria-hidden="true">&darr;</span></a>
+    <p style="margin-top:14px;font-size:13px">Bez maksājuma un bez saistībām.</p>
   </div>
-          <div class="lead-perk">Atlaide no &euro;1040 katrai saunai &middot; Tagad no &euro;1560</div>
         </div>
       </div>
     </div>
@@ -833,7 +878,7 @@
   </section>
 
   <!-- VIDEO OVERVIEW -->
-  <section class="video-overview">
+  <section id="how-it-works" class="video-overview">
    <div class="copy">
   <h2>Ielūkojies savā nākotnes saunā</h2>
   <p>50 sekunžu video - uzzini, kā fitosauna ar aromaterapiju palīdz atgūt spēkus, noņemt muskuļu spriedzi un uzlabot pašsajūtu.</p>
@@ -842,13 +887,13 @@
     <li>Atslābina muskuļus un palīdz atjaunoties</li>
     <li>Paredzēta lietošanai iekštelpās - mājās vai dzīvoklī</li>
   </ul>
-  <a href="#lead-form" class="btn desktop-only video-btn" onclick="scrollToLead(event)">Iegūt 40% atlaidi</a>
+  <a href="#lead-form" class="btn desktop-only video-btn" onclick="scrollToLead(event)">Saņemt konsultāciju</a>
 </div>
 <div class="video-frame vertical">
   <video src="assets/expert1-lv.mp4?v=1" poster="assets/expert1-lv-poster.jpg?v=1" preload="none" playsinline controlslist="nodownload" aria-label="Video: Fitosauna eksperte stāsta par saunu"></video>
   <button type="button" class="video-play" aria-label="Atskaņot video" onclick="var v=this.previousElementSibling; this.remove(); v.controls=true; v.play();"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
 </div>
-<a href="#lead-form" class="btn mobile-only video-btn" style="margin-top:0;text-align:center;justify-content:center" onclick="scrollToLead(event)">Iegūt 40% atlaidi</a>
+<a href="#lead-form" class="btn mobile-only video-btn" style="margin-top:0;text-align:center;justify-content:center" onclick="scrollToLead(event)">Saņemt konsultāciju</a>
   </section>
 
   <!-- IN-USE VIDEOS -->
@@ -888,7 +933,7 @@
         <div class="dots-row" id="trust-dots"></div>
       </div>
       <div class="cta-center">
-        <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Iegūt 40% atlaidi</a>
+        <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Saņemt konsultāciju</a>
       </div>
     </div>
   </section>
@@ -922,7 +967,7 @@
             Piedāvājumā tikai <span class="stock-count">7</span> saunas ar <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">&euro;1040 un &euro;1240 atlaidi</span>.
     </div>
         <div class="products-grid" id="products-grid"></div>
-    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Saņem savu piedāvājumu jau tagad - bez maksājuma. Pasteidzies, kamēr saunas vēl ir pieejamas!</span></div>
+    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Saņemiet konsultāciju jau tagad - bez maksājuma un saistībām. 40% atlaide tiks rezervēta jums uz 10 dienām.</span></div>
   </section>
 
   <!-- TESTIMONIALS -->
@@ -937,6 +982,7 @@
         <div id="reviews-scroll" class="no-scrollbar"></div>
         <div class="dots-row" id="reviews-dots"></div>
       </div>
+      <div class="reviews-google"><a href="https://search.google.com/local/reviews?placeid=ChIJSZ5yNuXP7kYRLc9Bm0-JQXA" target="_blank" rel="noopener" onclick="window.dataLayer&&dataLayer.push({event:'lv_google_reviews_click'})"><span class="g-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Lasīt visas atsauksmes Google <span aria-hidden="true">&rarr;</span></a></div>
     </div>
   </section>
 
@@ -944,51 +990,77 @@
   <section class="final-cta">
     <div class="wrap" style="padding:0">
       <div class="head">
-        <h2>SPA labsajūta jūsu mājās</h2>
-        <p>Atlaide no &euro;1040 &middot; 30 dienu naudas atgriešanas garantija</p>
+        <h2>Jautājumi pirms lēmuma?</h2>
+        <p>Trīs lietas, ko mums jautā visbiežāk.</p>
       </div>
       <div class="final-cta-grid">
-        <div class="final-cta-photo"><img src="assets/final-cta-photo-sm.jpg" alt="Fitosauna klients" onclick="openLightbox(['assets/final-cta-photo-sm.jpg'],0)"></div>
+        <div class="doubts">
+          <div class="trust-card"><div class="t-title">Nekad neesat mēģinājuši?</div><div class="t-text">Pēc piegādes jums ir 30 dienas mājās. Ja sauna neder, atmaksājam pilnu summu un sedzam atpakaļsūtīšanu.</div></div>
+          <div class="trust-card"><div class="t-title">Raizējaties par telpu?</div><div class="t-text">Tvaiks paliek kabīnes iekšpusē. Ārpusē ir tikai galva, tāpēc mitrums nenonāk uz sienām un griestiem.</div></div>
+          <div class="trust-card"><div class="t-title">Kāpēc galva ir ārpusē?</div><div class="t-text">Tas nav mūsu izgudrojums. Ājurvēdas medicīnā tvaiku šādi izmanto jau gadsimtiem, lai pasargātu galvu no stipra karstuma. Ķermenis saņem siltumu, bet galva paliek vēsa un svaiga.</div></div>
+          <figure class="doubt-review">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;Pēc smagas darba nedēļas iekāpt saunā ir vienkārši lieliski. Es varu baudīt saunas siltumu savā dzīvoklī un mierīgi atpūsties.&rdquo;</blockquote>
+            <figcaption>Jānis Pinkens <span>&middot; klients, Latvija</span></figcaption>
+          </figure>
+        </div>
         <div class="lead-form-card" id="lead-form-2">
   <div class="lead-form-body">
-        <h3>Saņemiet piedāvājumu</h3>
-    <p class="sub">Nepalaid garām mūsu <strong>vienīgo gada akciju</strong> un iegūsti <strong>40% atlaidi</strong>!</p>
+    <div class="form-person">
+      <img src="assets/viktorija.jpg?v=1" alt="Viktorija, Fitosauna konsultante" width="68" height="68" loading="lazy">
+      <div>
+        <h3>Uzziniet, vai Fitosauna der jums</h3>
+        <p><strong>Viktorija</strong> atbildēs uz jūsu jautājumiem un palīdzēs izvēlēties modeli. Bez steidzināšanas un bez saistībām.</p>
+      </div>
+    </div>
+    <p class="sub"><strong>Vienīgā akcija gadā:</strong> 40% atlaide, tagad no <strong>&euro;1560</strong>. Šajā akcijā atlikušas tikai <span class="stock-count">7</span> saunas.</p>
     <form class="lead-form" onsubmit="submitLead(event, this)">
       <input type="text" name="fs_hp_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div><label for="name-2">Vārds</label><input type="text" id="name-2" name="name" placeholder="Jūsu vārds"></div>
-      <div><label for="phone-2">Tālruņa numurs</label><div class="phone-group">
-        <div class="code-dd" id="dd-2">
-          <button type="button" class="dd-toggle" onclick="toggleCodeDropdown('dd-2')" aria-label="Valsts kods">
-            <img id="flag-2" src="https://flagcdn.com/24x18/lv.png" alt="">
-            <span class="dd-code">+371</span>
-            <span class="dd-arrow">&#9662;</span>
-          </button>
-          <div class="dd-menu">
-            <div class="dd-search-wrap">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" class="dd-search" placeholder="Meklēt valsti" oninput="filterCodeList('dd-2', this.value)">
-            </div>
-            <div class="dd-list" id="dd-2-list"></div>
-          </div>
-          <input type="hidden" id="code-2" name="phone-code" value="+371">
-        </div>
-        <input type="tel" id="phone-2" name="phone" placeholder="Jūsu tālruņa numurs" required>
-      </div></div>
-      <div><label for="email-2">E-pasts</label><input type="email" id="email-2" name="email" placeholder="jūsu@epasts.lv"></div>
-      <div class="error"></div>
-                  <button type="submit" class="submit-btn">Iegūt 40% atlaidi</button>
-      <div class="hero-mobile-note">
-        <strong>Bez maksas un saistībām. Šajā piedāvājumā atlikušas tikai <span class="stock-count">7</span> saunas</strong>
-         <span>Piesakoties es piekrītu, ka SIA Fitosauna var sazināties ar mani. Varu atteikties jebkurā laikā.</span>
+      <div>
+        <label for="name-2">Vārds</label>
+        <input type="text" id="name-2" name="name" placeholder="Jūsu vārds" autocomplete="given-name">
       </div>
+      <div>
+        <label for="phone-2">Mobilā tālruņa numurs</label>
+        <div class="phone-group">
+          <div class="code-dd" id="dd-2">
+            <button type="button" class="dd-toggle" onclick="toggleCodeDropdown('dd-2')" aria-label="Valsts kods">
+              <img id="flag-2" src="https://flagcdn.com/24x18/lv.png" alt="">
+              <span class="dd-code">+371</span>
+              <span class="dd-arrow">&#9662;</span>
+            </button>
+            <div class="dd-menu">
+              <div class="dd-search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" class="dd-search" placeholder="Meklēt valsti" oninput="filterCodeList('dd-2', this.value)">
+              </div>
+              <div class="dd-list" id="dd-2-list"></div>
+            </div>
+            <input type="hidden" id="code-2" name="phone-code" value="+371">
+          </div>
+          <input type="tel" id="phone-2" name="phone" placeholder="Jūsu tālruņa numurs" inputmode="tel" autocomplete="tel-national" required>
+        </div>
+      </div>
+      <div>
+        <label for="email-2">E-pasts</label>
+        <input type="email" id="email-2" name="email" placeholder="jūsu@epasts.lv" autocomplete="email">
+      </div>
+      <div class="error"></div>
+      <button type="submit" class="submit-btn">Saņemt konsultāciju</button>
+      <div class="form-note">Bez maksājuma. Bez saistībām.<span class="reserve">40% atlaide tiek rezervēta jums uz <span class="days-hl">10 dienām</span>.</span></div>
+      <div class="form-consent">Nosūtot pieteikumu, jūs piekrītat, ka SIA Fitosauna var sazināties ar jums par šo pieteikumu pa tālruni, WhatsApp vai e-pastu. Varat atteikties jebkurā laikā. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privātuma politika</a></div>
     </form>
+    <div class="lead-perk">30 dienu naudas atgriešana &middot; 5 gadu garantija &middot; 1000+ klientu</div>
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>Paldies, pieteikums saņemts!</h3>
-    <p>Mūsu komanda drīzumā sazināsies ar jums (<span class="lead-contact"></span>) un nosūtīs personīgo piedāvājumu ar atlaidi no &euro;1040.</p>
-    <p style="margin-top:14px;font-size:13px">P.S. Mēs jums piezvanīsim vai rakstīsim no mūsu uzņēmuma e-pasta.</p>
-  </div></div>
+    <h3>Paldies<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>!</h3>
+    <p style="margin-top:14px"><strong>Jūsu 40% atlaide ir rezervēta līdz <span class="offer-until"></span>.</strong></p>
+    <p style="margin-top:10px">Viktorija jums piezvanīs uz <span class="lead-phone"></span>.</p>
+    <a class="see-more" href="https://fitosauna.com/3d/" target="_blank" rel="noopener"><strong>Vēlaties redzēt vairāk?</strong>Apskatiet saunu 3D un AR, kamēr gaidāt zvanu<span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <p style="margin-top:14px;font-size:13px">Bez maksājuma un bez saistībām.</p>
+  </div>
+        </div>
       </div>
     </div>
   </section>
@@ -998,6 +1070,26 @@
     <div class="faq-wrap">
       <div class="head"><h2>Biežāk uzdotie jautājumi</h2></div>
       <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT: the consultant who calls, and where to see the sauna -->
+  <section id="contact" class="contact-section section-pad">
+    <div class="wrap contact-grid">
+      <div class="contact-card contact-person">
+        <img class="contact-photo" src="assets/viktorija.jpg?v=1" alt="Viktorija, Fitosauna konsultante" width="128" height="128" loading="lazy">
+        <div>
+          <div class="contact-eyebrow">Fitosauna konsultante</div>
+          <h3>Viktorija</h3>
+          <p>Viktorija konsultē par mūsu tvaika saunām: kā tās darbojas, kuru modeli izvēlēties un kā notiek piegāde.</p>
+          <a href="#lead-form" class="contact-phone" onclick="scrollToLead(event)">Saņemt konsultāciju</a>
+        </div>
+      </div>
+      <div class="contact-card contact-hq">
+        <div class="contact-eyebrow">Apskatiet klātienē</div>
+        <h3>Rīga, Vietalvas iela 1</h3>
+        <p>Saunu var apskatīt mūsu noliktavā, iepriekš piesakoties. Ja nevarat atbraukt, parādīsim to bezmaksas video zvanā.</p>
+      </div>
     </div>
   </section>
 
@@ -1041,6 +1133,14 @@
 // Where form submissions are sent, e.g. a GoHighLevel / Make / Zapier inbound webhook URL.
 // Leave empty and leads are NOT saved anywhere.
 var LEAD_ENDPOINT = 'send-lead.php';
+// Saunas left in this sale: change this ONE number and it updates everywhere on the page.
+var STOCK_LEFT = 7;
+// A lead's 40% discount is reserved for this many days (shown as a date in the thank-you message).
+var OFFER_DAYS = 10;
+var LV_MONTHS_DATIVE = ['janvārim', 'februārim', 'martam', 'aprīlim', 'maijam', 'jūnijam', 'jūlijam', 'augustam', 'septembrim', 'oktobrim', 'novembrim', 'decembrim'];
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.stock-count').forEach(function (el) { el.textContent = STOCK_LEFT; });
+});
 // Visitors from the Klaviyo wheel-reminder email (?izmeginajums=1) are interested in a trial
 // (two-week rent for €50 or a partner SPA). Remembered in this browser so a reload keeps it.
 var TRIAL_KEY = 'fs_lv_trial';
@@ -1105,7 +1205,7 @@ var TESTIMONIALS = [
 ];
 
 var FAQS = [
-  { q: 'Kā notiek apmaksa par pirkumu?', a: 'Apmaksu var veikt skaidrā naudā vai ar bankas pārskaitījumu.' },
+  { q: 'Kā notiek apmaksa par pirkumu?', a: 'Apmaksu var veikt skaidrā naudā vai ar bankas pārskaitījumu. Iespējams arī maksāt pa daļām vai noformēt līzingu ar atmaksas termiņu līdz 36 mēnešiem.' },
   { q: 'Vai ir iespējams preci apskatīt?', a: 'Jā, preces atrodas mūsu noliktavā Vietalvas ielā 1, Rīgā. Tās var apskatīt, iepriekš sazinoties ar mums. Piedāvājam arī bezmaksas video zvanu no mūsu salona, kur varēsi apskatīt produkta kvalitāti. Tāpat vari apskatīt saunas 3D modeli un izmēģināt AR funkciju, lai redzētu, kā tā izskatīsies tavā mājoklī: {link}', link: { text: 'Apskati saunu 3D un AR', url: 'https://fitosauna.com/3d/' } },
   { q: 'Vai saunai vajadzīgs ūdens vai kanalizācijas pieslēgums?', a: 'Nē, saunai nav nepieciešams nekāds santehnikas pieslēgums. Procedūrai ir nepieciešami 2L ūdens, kas tiek ielieti tvaika ģeneratorā. Viss liekais ūdens notek speciālā traukā zem saunas.' },
   { q: 'Vai saunā būs pietiekoši karsts?', a: 'Komforta temperatūra katram cilvēkam ir individuāla, taču parasti tā ir 40°C - 45°C grādi. Gaisa mitrums saunā ir 99%, tāpēc karstums ir stipri vairāk jūtams, salīdzinot ar klasisko saunu. Temperatūru var regulēt ar tvaika ģeneratoru: saunā iespējams sasniegt līdz pat 70°C, taču šāda temperatūra būs par karstu pat rūdītākajiem saunas cienītājiem.' },
@@ -1210,10 +1310,10 @@ function pushLeadEvent(leadId, fullName, email, phoneE164) {
   });
 }
 
-// Sends one lead to send-lead.php (emails info@fitosauna.com, adds to Klaviyo with the wheel prize).
-// Used by the page lead forms and by the phone step of the spin-the-wheel pop-up.
+// Sends one lead to send-lead.php (emails info@fitosauna.com, adds to Klaviyo with an earlier wheel prize, if any).
+// Used by the page lead forms.
 // Resolves only once the server confirmed; then fires the GTM lead event (never for spam-trap hits).
-// source = where on the page the lead came from: 'top' (hero form), 'bottom' (final form) or 'wheel'.
+// source = where on the page the lead came from: 'top' (hero form) or 'bottom' (final form).
 function sendLead(name, email, e164, honeypot, source) {
   var leadId = newLeadId();
   var data = new URLSearchParams({ name: name, phone: e164, email: email, page: window.location.href, lead_id: leadId, fs_hp_check: honeypot, prize: wheelPrize(), source: source || '', trial: trialInterest ? '1' : '' });
@@ -1230,14 +1330,17 @@ function sendLead(name, email, e164, honeypot, source) {
 }
 
 // After a lead is sent (from any form): every lead form on the page shows the thank-you message,
-// so nobody fills in the second form again. The wheel never pops up again in this browser.
-function markLeadSent(email, fullPhone) {
-  wheelSave(WHEEL_LEAD_KEY, Date.now());
-  document.getElementById('spin-teaser').classList.remove('show');
+// so nobody fills in the second form again.
+function markLeadSent(email, fullPhone, name) {
   var prize = wheelPrize();
+  var until = new Date(Date.now() + OFFER_DAYS * 864e5);
+  var untilText = until.getDate() + '. ' + LV_MONTHS_DATIVE[until.getMonth()];
+  var firstName = String(name || '').trim().split(/\s+/)[0];
   document.querySelectorAll('.lead-form-card').forEach(function (card) {
-    var contactEl = card.querySelector('.lead-contact');
-    if (contactEl) contactEl.textContent = email + ' vai ' + fullPhone;
+    card.querySelectorAll('.offer-until').forEach(function (el) { el.textContent = untilText; });
+    card.querySelectorAll('.lead-phone').forEach(function (el) { el.textContent = fullPhone; });
+    var fnEl = card.querySelector('.lead-firstname'), fnWrap = card.querySelector('.lead-firstname-wrap');
+    if (fnEl && firstName) fnEl.textContent = firstName; else if (fnWrap) fnWrap.style.display = 'none';
     card.classList.add('submitted');
     var okEl = card.querySelector('.lead-success');
     if (prize && okEl && !okEl.querySelector('.wheel-success-line')) {
@@ -1270,7 +1373,7 @@ function submitLead(e, form) {
   btn.disabled = true; btn.textContent = 'Sūta...';
   var honeypot = (form.querySelector('[name=fs_hp_check]') || {}).value || '';
   sendLead(name, email, e164, honeypot, form.closest('.final-cta') ? 'bottom' : 'top')
-    .then(function () { markLeadSent(email, phoneCode + ' ' + phone); })
+    .then(function () { markLeadSent(email, phoneCode + ' ' + phone, name); })
     .catch(function (err) {
       console.error('[Fitosauna LV] lead not sent', err);
       btn.disabled = false; btn.textContent = btnText;
@@ -1456,7 +1559,7 @@ PRODUCTS.forEach(function (p, pIndex) {
       '<p class="product-desc">' + esc(p.desc) + '</p>' +
       '<div class="bundle-items"></div>' +
       '<div class="specs-grid">' + p.specs.map(function (s) { return '<div><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div></div>'; }).join('') + '</div>' +
-      '<a href="#lead-form" class="btn" onclick="scrollToLead(event)">Iegūt 40% atlaidi</a>' +
+      '<a href="#lead-form" class="btn" onclick="scrollToLead(event)">Saņemt konsultāciju</a>' +
     '</div>';
   productsGrid.appendChild(card);
 
@@ -1560,147 +1663,21 @@ FAQS.forEach(function (f, i) {
   faqList.appendChild(item);
 });
 
-// ---- Spin the wheel (Latvian, this landing page only) ----
-// spin.php draws the prize on the server, saves it and stores it on the Klaviyo profile.
-// Step 2 of the pop-up asks name + phone to reserve the prize: that is a normal lead (sendLead),
-// so it is emailed to info@, tracked as "Lead form LV" and starts the LV Email 1 flow with the prize.
-// Visitors who skip step 2 keep the prize on the page forms, and get a Klaviyo reminder email.
-var WHEEL_ENDPOINT = 'spin.php';
-var WHEEL_KEY = 'fitosauna_lv_wheel';               // { prize, email }
-var WHEEL_CLOSED_KEY = 'fitosauna_lv_wheel_closed'; // time the pop-up was dismissed before spinning
-var WHEEL_LEAD_KEY = 'fitosauna_lv_lead_done';      // lead already sent from this browser
-var WHEEL_DELAY_MS = 15000, WHEEL_SCROLL = 0.5, WHEEL_SNOOZE_DAYS = 5;
-// Odds are set in klaviyo.php (lv_draw_prize): 30% tea, 30% lavender, 30% orange, 10% free delivery.
-var WHEEL_SLICES = ['tea', 'lavender', 'orange', 'delivery', 'tea', 'lavender', 'orange', 'delivery'];
-var WHEEL_LABELS = { tea: 'Spēka tēja', lavender: 'Lavandas eļļa', orange: 'Apelsīna eļļa', delivery: 'Slepenā dāvana' };
+// ---- Earlier spin-the-wheel prizes (the wheel itself is removed) ----
+// The pop-up, the teaser button and spin.php calls are gone. Visitors who won a prize while the wheel
+// was live still get it: it is shown above the lead forms and sent with the lead (send-lead.php also
+// finds it by email on the server).
+var WHEEL_KEY = 'fitosauna_lv_wheel'; // { prize, email } saved in this browser by the earlier wheel
 var WHEEL_WON = {
   tea:      ['Bio spēka tēja', 'Bioloģiskā deviņu zāļu spēka tēja - dāvanā, iegādājoties saunu.'],
   lavender: ['Lavandas ēteriskā eļļa', 'Lavandas ēteriskā eļļa - dāvanā, iegādājoties saunu.'],
   orange:   ['Saldā apelsīna ēteriskā eļļa', 'Saldā apelsīna ēteriskā eļļa - dāvanā, iegādājoties saunu.'],
   delivery: ['Bezmaksas piegāde', 'Slepenā dāvana: bezmaksas piegāde jebkur Latvijā, iegādājoties saunu.']
 };
-var wheelRotation = 0, wheelAutoShown = false, wheelExitShown = false, wheelPageStart = Date.now();
-
 function wheelLoad(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-function wheelSave(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function wheelPrize() { var w = wheelLoad(WHEEL_KEY); return w && WHEEL_WON[w.prize] ? w.prize : ''; }
-function wheelStep(step) { document.getElementById('spin-modal').setAttribute('data-step', step); }
-function wheelTeaser(show) {
-  var t = document.getElementById('spin-teaser');
-  t.textContent = '🎁 ' + (wheelPrize() ? 'Rezervēt dāvanu' : 'Griez ratu un laimē');
-  t.classList.toggle('show', !!show && !wheelLoad(WHEEL_LEAD_KEY));
-}
 
-function drawWheel() {
-  var svg = document.getElementById('spin-wheel');
-  var r = 150, n = WHEEL_SLICES.length, step = 360 / n, out = '<circle r="157" fill="#27221A"></circle>';
-  WHEEL_SLICES.forEach(function (p, i) {
-    var a0 = (i * step - 90) * Math.PI / 180, a1 = ((i + 1) * step - 90) * Math.PI / 180;
-    var fill = p === 'delivery' ? '#D2942D' : (i % 2 ? '#05403A' : '#F3EDE2');
-    var color = p === 'delivery' || i % 2 ? '#FCF6EC' : '#27221A';
-    out += '<path d="M0 0 L' + (r * Math.cos(a0)).toFixed(2) + ' ' + (r * Math.sin(a0)).toFixed(2) +
-      ' A' + r + ' ' + r + ' 0 0 1 ' + (r * Math.cos(a1)).toFixed(2) + ' ' + (r * Math.sin(a1)).toFixed(2) + ' Z" fill="' + fill + '"></path>';
-    out += '<g transform="rotate(' + (i * step + step / 2 - 90) + ')"><text x="90" y="5" text-anchor="middle" fill="' + color +
-      '" font-family="Archivo, sans-serif" font-weight="700" font-size="14">' + WHEEL_LABELS[p] + '</text></g>';
-  });
-  out += '<circle r="24" fill="#FCF6EC" stroke="#27221A" stroke-width="4"></circle>';
-  svg.innerHTML = out;
-}
-
-function showWheelPrize(prize) {
-  document.getElementById('spin-won').textContent = WHEEL_WON[prize][0];
-  document.getElementById('spin-won-text').textContent = WHEEL_WON[prize][1];
-  wheelStep('claim');
-}
-
-function openWheel() {
-  if (wheelLoad(WHEEL_LEAD_KEY)) return;
-  var prize = wheelPrize();
-  if (prize) showWheelPrize(prize); else wheelStep('spin');
-  document.getElementById('spin-overlay').classList.add('open');
-  wheelTeaser(false);
-  var input = document.querySelector(prize ? '.spin-step-claim [name=name]' : '.spin-step-spin [name=email]');
-  if (input) setTimeout(function () { input.focus(); }, 50);
-}
-
-function closeWheel() {
-  document.getElementById('spin-overlay').classList.remove('open');
-  if (wheelLoad(WHEEL_LEAD_KEY)) return;
-  if (!wheelPrize()) wheelSave(WHEEL_CLOSED_KEY, Date.now());
-  wheelTeaser(true);
-}
-
-function spinWheel(e, form) {
-  e.preventDefault();
-  var email = form.querySelector('[name=email]').value.trim();
-  var errorEl = form.querySelector('.spin-error');
-  var btn = form.querySelector('.spin-btn');
-  function showError(msg) { errorEl.textContent = msg; errorEl.style.display = 'block'; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Lūdzu, ievadiet derīgu e-pasta adresi.');
-  if (btn.disabled) return;
-  errorEl.style.display = 'none';
-  btn.disabled = true; btn.textContent = 'Griežam...';
-  var honeypot = (form.querySelector('[name=fs_hp_check]') || {}).value || '';
-  fetch(WHEEL_ENDPOINT, { method: 'POST', body: new URLSearchParams({ email: email, fs_hp_check: honeypot }) })
-    .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok || !WHEEL_WON[j.prize]) throw new Error('HTTP ' + r.status); return j.prize; }); })
-    .then(function (prize) {
-      // Land on one of the slices showing this prize (pointer is at the top).
-      var idx = [];
-      WHEEL_SLICES.forEach(function (p, i) { if (p === prize) idx.push(i); });
-      var k = idx[Math.floor(Math.random() * idx.length)], step = 360 / WHEEL_SLICES.length;
-      var jitter = (Math.random() - 0.5) * (step * 0.6);
-      wheelRotation = Math.ceil(wheelRotation / 360) * 360 + 360 * 6 + (360 - (k * step + step / 2)) + jitter;
-      document.getElementById('spin-wheel').style.transform = 'rotate(' + wheelRotation + 'deg)';
-      wheelSave(WHEEL_KEY, { prize: prize, email: email });
-      setTimeout(function () {
-        showWheelPrize(prize);
-        applyWheelPrize(prize, email);
-        var n = document.querySelector('.spin-step-claim [name=name]');
-        if (n) n.focus({ preventScroll: true });
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'lv_wheel_spin', market: 'LV', wheel_prize: prize });
-      }, 5200);
-    })
-    .catch(function (err) {
-      console.error('[Fitosauna LV] spin failed', err);
-      btn.disabled = false; btn.textContent = 'Griezt ratu!';
-      showError('Neizdevās griezt ratu. Lūdzu, mēģiniet vēlreiz.');
-    });
-}
-
-// Step 2: name + phone -> full lead (same as the page form).
-function claimWheelPrize(e, form) {
-  e.preventDefault();
-  var w = wheelLoad(WHEEL_KEY) || {};
-  var name = form.querySelector('[name=name]').value.trim();
-  var phone = form.querySelector('[name=phone]').value.trim();
-  var phoneCode = form.querySelector('[name=phone-code]').value;
-  var errorEl = form.querySelector('.spin-error');
-  var btn = form.querySelector('.spin-btn');
-  function showError(msg) { errorEl.textContent = msg; errorEl.style.display = 'block'; }
-  if (!name) return showError('Lūdzu, ievadiet savu vārdu.');
-  var e164 = toE164(phoneCode, phone);
-  if (!e164) return showError('Lūdzu, pārbaudiet tālruņa numuru.');
-  if (!w.email) return showError('Lūdzu, vēlreiz atveriet ratu.');
-  if (btn.disabled) return;
-  errorEl.style.display = 'none';
-  btn.disabled = true; btn.textContent = 'Sūta...';
-  var honeypot = (form.querySelector('[name=fs_hp_check]') || {}).value || '';
-  sendLead(name, w.email, e164, honeypot, 'wheel')
-    .then(function () {
-      markLeadSent(w.email, phoneCode + ' ' + phone);
-      document.getElementById('spin-done-contact').textContent = w.email + ' vai ' + phoneCode + ' ' + phone;
-      wheelStep('done');
-    })
-    .catch(function (err) {
-      console.error('[Fitosauna LV] claim not sent', err);
-      btn.disabled = false; btn.textContent = 'Rezervēt dāvanu';
-      showError('Neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai zvaniet mums: +371 29624479.');
-    });
-}
-
-// Show the prize above both lead forms and prefill their email field
-// (for visitors who close the pop-up and use the page form instead).
+// Show the earlier prize above both lead forms and prefill their email field.
 function applyWheelPrize(prize, email) {
   if (!WHEEL_WON[prize]) return;
   document.querySelectorAll('form.lead-form').forEach(function (form) {
@@ -1717,66 +1694,12 @@ function applyWheelPrize(prize, email) {
   });
 }
 
-function maybeAutoOpenWheel() {
-  if (wheelAutoShown || wheelPrize() || wheelLoad(WHEEL_LEAD_KEY)) return;
-  var closed = wheelLoad(WHEEL_CLOSED_KEY);
-  if (closed && Date.now() - closed < WHEEL_SNOOZE_DAYS * 864e5) return;
-  wheelAutoShown = true;
-  // Don't interrupt someone who is already filling in the lead form.
-  var active = document.activeElement;
-  if (active && active.closest && active.closest('form.lead-form')) { wheelTeaser(true); return; }
-  openWheel();
-}
-
-// Exit intent: desktop = mouse leaves through the top of the window; mobile = quick scroll back up
-// (the usual move towards the address bar / back). Fires at most once per visit, not in the first 3 s.
-// - Not seen the wheel yet (left before 15 s / half-page) -> open it (unless dismissed in the last 5 days).
-// - Already spun but no phone left -> reopen the "reserve your gift" step once.
-function onWheelExitIntent() {
-  if (wheelExitShown || Date.now() - wheelPageStart < 3000 || wheelLoad(WHEEL_LEAD_KEY)) return;
-  if (document.getElementById('spin-overlay').classList.contains('open')) return;
-  var active = document.activeElement;
-  if (active && active.closest && active.closest('form.lead-form')) return;
-  if (wheelPrize()) { wheelExitShown = true; openWheel(); return; }
-  if (wheelAutoShown) return;
-  var closed = wheelLoad(WHEEL_CLOSED_KEY);
-  if (closed && Date.now() - closed < WHEEL_SNOOZE_DAYS * 864e5) return;
-  wheelExitShown = true;
-  maybeAutoOpenWheel();
-}
-
-function initWheelExitIntent() {
-  document.addEventListener('mouseout', function (e) {
-    if (!e.relatedTarget && e.clientY <= 0) onWheelExitIntent();
-  });
-  var lastY = window.scrollY, lastT = Date.now();
-  window.addEventListener('scroll', function () {
-    var y = window.scrollY, t = Date.now();
-    // Upward faster than ~1.5 px/ms after having read a bit of the page.
-    if (lastY > 600 && y < lastY && (lastY - y) / Math.max(t - lastT, 1) > 1.5 && window.matchMedia('(pointer: coarse)').matches) onWheelExitIntent();
-    lastY = y; lastT = t;
-  }, { passive: true });
-}
-
-function initWheel() {
-  if (!document.getElementById('spin-overlay')) return;
-  drawWheel();
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.getElementById('spin-overlay').classList.contains('open')) closeWheel();
-  });
-  document.getElementById('spin-overlay').addEventListener('click', function (e) { if (e.target === this) closeWheel(); });
-  if (wheelLoad(WHEEL_LEAD_KEY)) return;
-  initWheelExitIntent();
+function initEarlierPrize() {
   var won = wheelLoad(WHEEL_KEY);
-  // Link from the Klaviyo reminder email: https://piedavajums.fitosauna.com/?dāvana=1
-  var fromReminder = /[?&](d%C4%81vana|davana)=/i.test(window.location.search);
-  if (won && WHEEL_WON[won.prize]) {
-    applyWheelPrize(won.prize, won.email);
-    if (fromReminder) openWheel(); else wheelTeaser(true);
-    return;
-  }
-  if (fromReminder) {
-    // Different device: the server still finds the prize by email when the lead form is sent.
+  if (won && WHEEL_WON[won.prize]) { applyWheelPrize(won.prize, won.email); return; }
+  // Link from the Klaviyo reminder email (?dāvana=1) opened on another device:
+  // the server still finds the prize by email when the lead form is sent.
+  if (/[?&](d%C4%81vana|davana)=/i.test(window.location.search)) {
     document.querySelectorAll('form.lead-form').forEach(function (form) {
       var note = document.createElement('div');
       note.className = 'wheel-prize-note';
@@ -1786,74 +1709,9 @@ function initWheel() {
     });
     var card = document.getElementById('lead-form');
     if (card) setTimeout(function () { card.scrollIntoView({ block: 'start' }); }, 300);
-    return;
   }
-  var closed = wheelLoad(WHEEL_CLOSED_KEY);
-  if (closed && Date.now() - closed < WHEEL_SNOOZE_DAYS * 864e5) { wheelTeaser(true); return; }
-  setTimeout(maybeAutoOpenWheel, WHEEL_DELAY_MS);
-  window.addEventListener('scroll', function onScroll() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    if (h > 0 && window.scrollY / h >= WHEEL_SCROLL) { window.removeEventListener('scroll', onScroll); maybeAutoOpenWheel(); }
-  }, { passive: true });
 }
-// The wheel markup sits after this script, so start once the page is parsed.
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWheel); else initWheel();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initEarlierPrize); else initEarlierPrize();
 </script>
-<!-- SPIN THE WHEEL (Latvian, this landing page only). Prize is drawn by spin.php. -->
-<div class="spin-overlay" id="spin-overlay" role="dialog" aria-modal="true" aria-labelledby="spin-title">
-  <div class="spin-modal" id="spin-modal">
-    <button type="button" class="spin-close" aria-label="Aizvērt" onclick="closeWheel()">&#10005;</button>
-    <div class="spin-wheel-wrap">
-      <div class="spin-pointer"></div>
-      <svg class="spin-wheel" id="spin-wheel" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
-    </div>
-    <div class="spin-copy">
-      <!-- Step 1: email, then spin -->
-      <div class="spin-step spin-step-spin">
-        <h2 id="spin-title">Griez ratu un laimē dāvanu savai saunai</h2>
-        <p class="spin-sub">Katrs griediens laimē! Dāvanu saņemsiet, iegādājoties saunu.</p>
-        <form onsubmit="spinWheel(event, this)" novalidate>
-          <input type="text" name="fs_hp_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <input type="email" name="email" placeholder="Jūsu e-pasts" autocomplete="email" aria-label="E-pasts" required>
-          <div class="spin-error"></div>
-          <button type="submit" class="spin-btn">Griezt ratu!</button>
-          <div class="spin-legal">Ievadot e-pastu, es piekrītu saņemt SIA Fitosauna piedāvājumus e-pastā. Varu atteikties jebkurā laikā.</div>
-          <button type="button" class="spin-no" onclick="closeWheel()">Nē, paldies</button>
-        </form>
-      </div>
-      <!-- Step 2: prize + name and phone to reserve it (this is the actual lead) -->
-      <div class="spin-step spin-step-claim">
-        <div class="eyebrow">Apsveicam! Jūs laimējāt</div>
-        <div class="spin-won" id="spin-won"></div>
-        <p class="spin-won-text" id="spin-won-text"></p>
-        <form onsubmit="claimWheelPrize(event, this)" novalidate>
-          <input type="text" name="fs_hp_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <p class="spin-claim-lead">Lai rezervētu dāvanu, atstājiet vārdu un tālruni - mēs sazināsimies ar personīgo piedāvājumu (40% atlaide + Jūsu dāvana).</p>
-          <input type="text" name="name" placeholder="Jūsu vārds" autocomplete="name" aria-label="Vārds">
-          <div class="spin-phone">
-            <select name="phone-code" aria-label="Valsts kods">
-              <option value="+371" selected>LV +371</option><option value="+370">LT +370</option><option value="+372">EE +372</option>
-              <option value="+358">FI +358</option><option value="+46">SE +46</option><option value="+47">NO +47</option>
-              <option value="+49">DE +49</option><option value="+44">UK +44</option><option value="+353">IE +353</option>
-            </select>
-            <input type="tel" name="phone" placeholder="Jūsu tālruņa numurs" autocomplete="tel-national" aria-label="Tālruņa numurs">
-          </div>
-          <div class="spin-error"></div>
-          <button type="submit" class="spin-btn">Rezervēt dāvanu</button>
-          <div class="spin-legal">Piesakoties es piekrītu, ka SIA Fitosauna var sazināties ar mani pa e-pastu, tālruni un WhatsApp. Varu atteikties jebkurā laikā.</div>
-          <button type="button" class="spin-no" onclick="closeWheel()">Vēlāk</button>
-        </form>
-      </div>
-      <!-- Step 3: done -->
-      <div class="spin-step spin-step-done">
-        <div class="lead-success-check">&#10003;</div>
-        <h2>Paldies! Dāvana rezervēta</h2>
-        <p class="spin-won-text">Mūsu komanda drīzumā sazināsies ar Jums (<span id="spin-done-contact"></span>) un nosūtīs personīgo piedāvājumu ar 40% atlaidi un Jūsu dāvanu.</p>
-        <button type="button" class="spin-btn" onclick="closeWheel()">Aizvērt</button>
-      </div>
-    </div>
-  </div>
-</div>
-<button type="button" class="spin-teaser" id="spin-teaser" onclick="openWheel()">&#127873; Griez ratu un laimē</button>
 </body>
 </html>
