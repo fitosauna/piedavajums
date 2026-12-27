@@ -677,6 +677,12 @@
   .lead-success .see-more { display: block; margin: 20px auto 0; padding: 16px 18px; max-width: 340px; background: rgb(251,241,223); border: 1px solid rgb(210,148,45); border-radius: 12px; font-size: 15px; line-height: 1.45; color: var(--ink); text-decoration: none; text-wrap: balance; }
   .lead-success .see-more strong { display: block; font-size: 18px; margin-bottom: 2px; color: var(--accent); }
   .lead-success .see-more .arrow { display: block; margin-top: 4px; font-size: 24px; line-height: 1; color: var(--accent); }
+  .lead-form-card .form-lead { font-size: 14.5px; line-height: 1.45; color: rgba(39,34,26,0.7); margin: 0 0 18px; }
+  .lead-form-card .terms { margin-bottom: 16px; }
+  .reviews-google { text-align: center; margin-top: 28px; }
+  .reviews-google a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .reviews-google a:hover { background: var(--accent); color: var(--cream); }
+  .reviews-google .g-stars { color: #D2942D; letter-spacing: 1px; }
   /* "Questions before you decide?" block next to the bottom form */
   .doubts { display: flex; flex-direction: column; gap: 14px; }
   .doubts .trust-card { padding: 22px 24px; }
@@ -792,14 +798,9 @@
       <div>
         <div class="lead-form-card" id="lead-form">
   <div class="lead-form-body">
-    <p class="terms"><span class="tag">Vienīgā akcija gadā</span><span class="price">40% atlaide &middot; tagad no &euro;1560</span><span class="included">Parastā cena no &euro;2600</span>Maksājiet pa daļām vai līzingā. Izmēģiniet mājās 30 dienas bez riska.</p>
-    <div class="form-person">
-      <img src="assets/viktorija.jpg?v=1" alt="Viktorija, Fitosauna konsultante" width="68" height="68">
-      <div>
-        <h2>Konsultācija pa tālruni</h2>
-        <p>10 minūšu sarunā <strong>Viktorija</strong> pastāstīs, kā darbojas mūsu tvaika sauna, un atbildēs uz jūsu jautājumiem. Piesakieties šodien, un 40% atlaide tiks rezervēta jums uz <span class="days-hl">10 dienām</span>.</p>
-      </div>
-    </div>
+    <p class="terms"><span class="tag">Vienīgā akcija gadā</span><span class="price">40% atlaide &middot; tagad no &euro;1560</span><span class="included">Parastā cena no &euro;2600</span></p>
+    <h2>Bezmaksas konsultācija</h2>
+    <p class="form-lead">Atbildēsim uz jūsu jautājumiem un rezervēsim 40% atlaidi uz <span class="days-hl">10 dienām</span>.</p>
     <form class="lead-form" onsubmit="submitLead(event, this)">
       <input type="text" name="fs_hp_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div>
@@ -981,6 +982,7 @@
         <div id="reviews-scroll" class="no-scrollbar"></div>
         <div class="dots-row" id="reviews-dots"></div>
       </div>
+      <div class="reviews-google"><a href="https://search.google.com/local/reviews?placeid=ChIJSZ5yNuXP7kYRLc9Bm0-JQXA" target="_blank" rel="noopener" onclick="window.dataLayer&&dataLayer.push({event:'lv_google_reviews_click'})"><span class="g-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Lasīt visas atsauksmes Google <span aria-hidden="true">&rarr;</span></a></div>
     </div>
   </section>
 
@@ -989,13 +991,13 @@
     <div class="wrap" style="padding:0">
       <div class="head">
         <h2>Jautājumi pirms lēmuma?</h2>
-        <p>Trīs lietas, ko jautā visbiežāk - un īsa saruna ar Viktoriju par visu pārējo.</p>
+        <p>Trīs lietas, ko mums jautā visbiežāk.</p>
       </div>
       <div class="final-cta-grid">
         <div class="doubts">
           <div class="trust-card"><div class="t-title">Nekad neesat mēģinājuši?</div><div class="t-text">Pēc piegādes jums ir 30 dienas mājās. Ja sauna neder, atmaksājam pilnu summu un sedzam atpakaļsūtīšanu.</div></div>
           <div class="trust-card"><div class="t-title">Raizējaties par telpu?</div><div class="t-text">Tvaiks paliek kabīnes iekšpusē. Ārpusē ir tikai galva, tāpēc mitrums nenonāk uz sienām un griestiem.</div></div>
-          <div class="trust-card"><div class="t-title">Kāpēc galva ir ārpusē?</div><div class="t-text">Tas nav mūsu izgudrojums. Ājurvēdā tvaiku šādi izmanto jau gadsimtiem, lai pasargātu galvu no stipra karstuma. Ķermenis saņem siltumu, bet galva paliek vēsa un svaiga.</div></div>
+          <div class="trust-card"><div class="t-title">Kāpēc galva ir ārpusē?</div><div class="t-text">Tas nav mūsu izgudrojums. Ājurvēdas medicīnā tvaiku šādi izmanto jau gadsimtiem, lai pasargātu galvu no stipra karstuma. Ķermenis saņem siltumu, bet galva paliek vēsa un svaiga.</div></div>
           <figure class="doubt-review">
             <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;Pēc smagas darba nedēļas iekāpt saunā ir vienkārši lieliski. Es varu baudīt saunas siltumu savā dzīvoklī un mierīgi atpūsties.&rdquo;</blockquote>
@@ -1007,8 +1009,8 @@
     <div class="form-person">
       <img src="assets/viktorija.jpg?v=1" alt="Viktorija, Fitosauna konsultante" width="68" height="68" loading="lazy">
       <div>
-        <h3>Konsultācija pa tālruni</h3>
-        <p><strong>Viktorija</strong> jums piezvanīs, aptuveni 10 minūtēs pastāstīs, kā darbojas mūsu tvaika sauna, un atbildēs uz jūsu jautājumiem.</p>
+        <h3>Bezmaksas konsultācija</h3>
+        <p><strong>Viktorija</strong> atbildēs uz jūsu jautājumiem un palīdzēs izvēlēties modeli. Bez steidzināšanas un bez saistībām.</p>
       </div>
     </div>
     <p class="sub"><strong>Vienīgā akcija gadā:</strong> 40% atlaide, tagad no <strong>&euro;1560</strong>. Šajā akcijā atlikušas tikai <span class="stock-count">7</span> saunas.</p>
@@ -1079,7 +1081,7 @@
         <div>
           <div class="contact-eyebrow">Fitosauna konsultante</div>
           <h3>Viktorija</h3>
-          <p>Nosūtiet pieteikumu, un Viktorija jums piezvanīs - iepazīstinās ar mūsu tvaika saunu, pastāstīs, kā tā darbojas, un atbildēs uz jūsu jautājumiem.</p>
+          <p>Viktorija konsultē par mūsu tvaika saunām: kā tās darbojas, kuru modeli izvēlēties un kā notiek piegāde.</p>
           <a href="#lead-form" class="contact-phone" onclick="scrollToLead(event)">Pieteikt konsultāciju</a>
         </div>
       </div>
